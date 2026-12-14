@@ -51,12 +51,15 @@ Neurobots: biobots grown with neuronal precursor cells, giving them a nervous sy
 - **Cut again.** The regenerated worm keeps its pattern memory: two-headed worms stay two-headed in plain water, as in Durant et al. 2017 [10].
 - **Run 100.** See the odds. The model is tuned so that octanol gives about 30% two-headed worms, as published [10].
 
+### The eye
+After Pai et al. 2012 [14]: paint voltage onto a frog embryo. Its two native eye fields are hyperpolarized patches; depolarize one and its eye fails to form; hyperpolarize a patch elsewhere — even on the gut — and an extra eye grows there. In the model, a connected patch that settles strongly hyperpolarized becomes an eye; outside the head a patch has to be larger (a modelling choice for lower competence there).
+
 ### How the model works
 Each cell holds a voltage with two stable states (hyperpolarized and depolarized) and shares it with its neighbours through gap junctions. A cut depolarizes the wound. Re-establishing the head-to-tail gradient across a piece needs gap-junction communication; blocking it leaves each wound end to decide on its own, with noise. The regenerated worm stores its gradient as a pattern memory that the next cut reads.
 
 This is a simplified teaching model built on published mechanisms, in the spirit of the Levin lab’s open-source simulator, BETSE [13]. It is not a reproduction of the lab’s measurements, and it is not affiliated with the Levin Lab or Tufts University.
 
-Files: `engine.js` (the model, plain JavaScript, no dependencies), `app.js` (the interface), `index.html`. To run locally: `python3 -m http.server 8000`, then open `http://localhost:8000`.
+Files: `engine.js` (the worm model, plain JavaScript, no dependencies), `app.js` (the worm interface), `eye.js` (the embryo experiment), `index.html`. To run locally: `python3 -m http.server 8000`, then open `http://localhost:8000`.
 
 ---
 

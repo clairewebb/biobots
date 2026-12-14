@@ -30,6 +30,7 @@ function resize(){
   G.ox = (w - NX*G.cs)/2; G.oy = (h - NY*G.cs)/2 - 6;
 }
 window.addEventListener('resize', function(){ resize(); });
+if(window.ResizeObserver) new ResizeObserver(function(){ resize(); }).observe(cv);
 
 function fragOffset(i){ return S.frags ? (i - (S.frags.length-1)/2)*G.gap : 0; }
 function fragOf(x){ if(!S.frags) return -1; for(var i=0;i<S.frags.length;i++) if(x>=S.frags[i].a&&x<S.frags[i].b) return i; return -1; }

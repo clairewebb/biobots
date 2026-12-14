@@ -39,7 +39,10 @@ h1,h2,h3{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;margin
 .bench{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,22%,290px);gap:clamp(18px,2.6vw,40px);align-items:start}
 .field{position:relative;background:radial-gradient(ellipse 70% 85% at 50% 50%,#0C1312 0%,#000 74%)}
 #worm{display:block;width:100%;height:clamp(240px,30vw,400px);cursor:crosshair;touch-action:manipulation}
-#clock{position:absolute;left:14px;top:10px;font-style:italic;font-size:15px;color:#CFD8D3;visibility:hidden}
+#clock,.clock{position:absolute;left:14px;top:10px;font-style:italic;font-size:15px;color:#CFD8D3;visibility:hidden}
+#embryo{display:block;width:100%;height:clamp(380px,40vw,560px);cursor:crosshair;touch-action:none}
+.exp2{border-top:1px solid #1E2422;padding:clamp(40px,5vw,70px) 0 clamp(60px,8vw,110px)}
+.exp-h{font-size:clamp(30px,3.4vw,46px);color:#F4EFE9;margin:0 0 24px}
 .scale{display:flex;align-items:center;gap:10px;font-size:13px;font-style:italic;color:#8D9A95;margin-top:10px}
 .scale i{display:block;height:8px;width:200px;border-radius:4px;
   background:linear-gradient(90deg,rgb(16,52,52),rgb(44,104,98) 27%,rgb(178,222,206) 50%,rgb(255,150,128) 73%,rgb(255,96,80))}
@@ -60,10 +63,10 @@ button.primary:hover:not(:disabled){background:#FFA095;color:#1A0A0A}
 button.primary:disabled{background:#3A2A28;color:#8a7a78;opacity:1}
 .minor{display:flex;flex-wrap:wrap;gap:0 18px}
 .status{font-size:15px;color:#9AA7A1;font-style:italic;min-height:24px;margin:14px 0 0}
-#result{font-size:19px;line-height:1.45;color:#DCE4DF;min-height:28px;margin:6px 0 0;max-width:40em}
-#result b{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:26px;color:#F4EFE9;margin-right:6px}
+#result,.result{font-size:19px;line-height:1.45;color:#DCE4DF;min-height:28px;margin:6px 0 0;max-width:40em}
+#result b,.result b{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:26px;color:#F4EFE9;margin-right:6px}
 
-.below{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(22px,3.4vw,60px);margin:clamp(30px,4vw,50px) 0 0;padding-bottom:clamp(60px,8vw,110px)}
+.below{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(22px,3.4vw,60px);margin:clamp(30px,4vw,50px) 0 0;padding-bottom:clamp(50px,6vw,80px)}
 .below h3{font-size:22px;color:#F4EFE9;margin:0 0 12px}
 #lineage{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
 #lineage figure{margin:0}
@@ -102,6 +105,7 @@ footer{padding:26px 0 44px;font-size:13px;color:var(--violet-quiet)}
 footer p{margin:0 0 4px;max-width:62em}
 
 @media (max-width:900px){
+  #embryo{height:420px}
   body{font-size:17px}
   .mast{grid-template-columns:minmax(0,1fr);gap:16px}
   .bench,.below,.sec .cols{grid-template-columns:minmax(0,1fr)}
@@ -118,7 +122,7 @@ footer p{margin:0 0 4px;max-width:62em}
    <h1>Biobots</h1>
    <!-- DRAFT (Claude) — for Roman to rewrite or approve -->
    <p class="lede draft">Every cell in your body carries a voltage, and cells use it to agree on the shape they are building. Cut a flatworm, change how its cells talk, and watch what grows back.</p>
-   <nav aria-label="Sections"><a href="#lab">The worm</a><a href="#science">The bioelectric code</a><a href="#for">Who it’s for</a><a href="#next">What comes next</a><a href="#contact">Contact</a></nav>
+   <nav aria-label="Sections"><a href="#lab">The worm</a><a href="#eye">The eye</a><a href="#science">The bioelectric code</a><a href="#for">Who it’s for</a><a href="#next">What comes next</a><a href="#contact">Contact</a></nav>
   </header>
 
   <main id="lab">
@@ -159,6 +163,34 @@ footer p{margin:0 0 4px;max-width:62em}
      <div id="tally"><p class="note" style="margin-top:0">Run the same cut a hundred times to see the odds. In the lab, about 30% of octanol-treated pieces grow two heads.</p></div>
     </div>
    </div>
+
+   <section class="exp2" id="eye">
+    <h2 class="exp-h">The eye</h2>
+    <div class="bench">
+     <div>
+      <div class="field">
+       <canvas id="embryo" aria-label="A frog embryo seen from above, drawn cell by cell and coloured by membrane voltage"></canvas>
+       <span id="eyeclock" class="clock">Stage 17</span>
+      </div>
+      <p class="status" id="eyestatus" aria-live="polite"></p>
+      <p id="eyeresult" class="result" aria-live="polite"></p>
+     </div>
+     <div class="panel">
+      <h3>Paint voltage</h3>
+      <p class="gen">After Pai et al., 2012</p>
+      <fieldset>
+       <legend>Brush</legend>
+       <label class="chip"><input type="radio" name="tool" value="hyper" checked><span>Hyperpolarize<small>open potassium channels</small></span></label>
+       <label class="chip"><input type="radio" name="tool" value="depol"><span>Depolarize<small>let positive ions in</small></span></label>
+       <label class="chip"><input type="radio" name="tool" value="erase"><span>Erase</span></label>
+      </fieldset>
+      <button id="develop" class="primary">Develop</button>
+      <button id="repaint" class="primary" hidden>Change the painting</button>
+      <div class="minor"><button id="preset">Try: a patch on the gut</button><button id="eyeclear">Clear</button></div>
+      <p class="note">The two dark spots near the head are the embryo’s own eye fields. Paint over one with depolarize, or paint a new dark patch anywhere.</p>
+     </div>
+    </div>
+   </section>
   </main>
  </div>
 </div>
@@ -203,7 +235,6 @@ footer p{margin:0 0 4px;max-width:62em}
   <div class="text">
    <!-- DRAFT (Claude) — for Roman to rewrite or approve -->
    <ol class="steps draft">
-    <li><p><b>The embryo.</b> Paint voltage onto a frog embryo and watch ectopic eyes form, after the 2012 experiments.</p></li>
     <li><p><b>The tumour.</b> Seed cancer-gene cells, watch their voltage drift, and normalise them.</p></li>
     <li><p><b>Lessons and exhibits.</b> Teaching units with the papers behind each experiment, and a kiosk version for museums.</p></li>
    </ol>
@@ -255,5 +286,6 @@ footer p{margin:0 0 4px;max-width:62em}
 
 <script src="engine.js"></script>
 <script src="app.js"></script>
+<script src="eye.js"></script>
 </body>
 </html>
