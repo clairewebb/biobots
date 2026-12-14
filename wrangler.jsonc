@@ -1,0 +1,15 @@
+{
+  // Cloudflare project name. It keys the deployment: changing it after the
+  // first deploy makes a second project and orphans the first.
+  "name": "biobots-tech",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" },
+
+  // Serve at biobots.tech. Cloudflare creates the DNS record and certificate
+  // itself, but only if the biobots.tech zone is on the same Cloudflare
+  // account you deploy from.
+  "routes": [
+    { "pattern": "biobots.tech", "custom_domain": true },
+    { "pattern": "www.biobots.tech", "custom_domain": true }
+  ]
+}
